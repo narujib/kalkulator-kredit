@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IMS Finance - Kredit Mobil (Flat)</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Ikon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<!-- CSS kustom -->
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-gray-50">
+<div class="container mx-auto px-4 py-8">
+    <!-- Judul -->
+    <header class="gradient-bg text-white rounded-2xl p-6 mb-6 text-center">
+    <h1 class="text-3xl md:text-4xl font-bold mb-2">IMS Finance</h1>
+    <p class="text-lg md:text-xl opacity-90">Kredit Flat • Total Due • Denda</p>
+    </header>
+
+    <!-- Tanggal acuan -->
+    <div class="bg-white rounded-2xl card-shadow p-4 mb-6">
+    <div class="flex flex-col md:flex-row items-start md:items-end gap-3 md:gap-4">
+        <div class="flex-1">
+        <label class="block text-gray-700 mb-1">Tanggal Saat Ini</label>
+        <input
+            type="date"
+            id="globalAsOf"
+            value="2024-08-14"
+            class="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+        />
+        <p class="hint mt-1">Ubah ini → Due & Denda ikut menyesuaikan.</p>
+        </div>
+        <button id="btnToday" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-lg">
+        Hari Ini
+        </button>
+    </div>
+    </div>
+
+    <!-- Tab -->
+    <div class="bg-white rounded-2xl card-shadow p-2 mb-8">
+    <div class="flex flex-wrap gap-2">
+        <button class="tab-button flex items-center px-4 py-3 rounded-lg font-semibold active" data-tab="soal1">
+        <i class="fas fa-calculator mr-2"></i> Soal 1
+        </button>
+        <button class="tab-button flex items-center px-4 py-3 rounded-lg font-semibold" data-tab="soal2">
+        <i class="fas fa-file-invoice-dollar mr-2"></i> Soal 2
+        </button>
+        <button class="tab-button flex items-center px-4 py-3 rounded-lg font-semibold" data-tab="soal3">
+        <i class="fas fa-exclamation-triangle mr-2"></i> Soal 3
+        </button>
+    </div>
+    </div>
+
+    <div class="tab-content-container">
+    <!-- SOAL 1 -->
+    <section id="soal1" class="tab-content active">
+        <div class="bg-white rounded-2xl card-shadow p-6 mb-8">
+        <div class="flex items-center mb-6">
+            <div class="bg-blue-100 text-blue-800 rounded-lg p-3 mr-4">
+            <i class="fas fa-calculator text-xl"></i>
+            </div>
+            <div>
+            <h2 class="text-2xl font-bold text-gray-800">Kalkulator Angsuran (Flat)</h2>
+            <p class="text-gray-600">Bunga: ≤12 bln 12% • 13–24 bln 14% • &gt;24 bln 16,5%.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Input -->
+            <div class="bg-gray-50 p-6 rounded-xl">
+            <h3 class="text-xl font-semibold mb-4 text-gray-700">Input</h3>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                <label class="block text-gray-700 mb-2">KONTRAK_NO</label>
+                <input id="contractNo" value="AGR00001" class="w-full px-4 py-2 border border-gray-300 rounded-lg"/>
+                </div>
+                <div>
+                <label class="block text-gray-700 mb-2">CLIENT</label>
+                <input id="clientName" value="SUGUS" class="w-full px-4 py-2 border border-gray-300 rounded-lg"/>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mt-4">
+                <div>
+                <label class="block text-gray-700 mb-2">OTR</label>
+                <input type="number" id="carPrice" value="240000000" min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg"/>
+                </div>
+                <div>
+                <label class="block text-gray-700 mb-2">DP (%)</label>
+                <input type="number" id="downPayment" value="20" min="0" max="100" class="w-full px-4 py-2 border border-gray-300 rounded-lg"/>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mt-4">
+                <div>
+                <label class="block text-gray-700 mb-2">Tenor (bulan)</label>
+                <input id="tenorMonths" type="number" value="18" min="1" class="w-full px-4 py-2 border border-gray-300 rounded-lg"/>
+                </div>
+                <div>
+                <label class="block text-gray-700 mb-2">Jatuh Tempo 1</label>
+                <input type="date" id="firstDue" value="2024-01-25" class="w-full px-4 py-2 border border-gray-300 rounded-lg"/>
+                </div>
+            </div>
+
+            <button id="calcBtn" class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg">
+                Hitung & Buat Jadwal
+            </button>
+            </div>
+
+            <!-- Ringkas -->
+            <div class="bg-blue-50 p-6 rounded-xl">
+            <h3 class="text-xl font-semibold mb-4 text-gray-700">Ringkas</h3>
+            <div class="space-y-3">
+                <div class="flex justify-between"><span>OTR</span><span id="rOtr" class="font-semibold mono">-</span></div>
+                <div class="flex justify-between"><span>DP</span><span id="rDp" class="font-semibold mono">-</span></div>
+                <div class="flex justify-between"><span>Pokok</span><span id="rPrincipal" class="font-semibold mono">-</span></div>
+                <div class="flex justify-between"><span>Tenor</span><span id="rTenor" class="font-semibold mono">-</span></div>
+                <div class="flex justify-between items-center gap-2">
+                <span>Bunga</span>
+                <span id="rBucket" class="badge bg-blue-600 text-white "></span>
+                <span id="rRate" class="font-semibold mono">-</span>
+                </div>
+                <div class="flex justify-between pt-3 border-t border-blue-200">
+                <span class="font-bold">Cicilan/bln</span><span id="rPay" class="font-bold text-blue-700 mono">-</span>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <!-- Data kontrak singkat -->
+        <div id="contractDataSection" class="mt-8">
+            <h3 class="text-xl font-semibold mb-4 text-gray-700">Data Kontrak</h3>
+            <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300 rounded-lg overflow-hidden">
+                <thead class="bg-gray-200">
+                <tr>
+                    <th class="py-3 px-4 border-b text-left">KONTRAK_NO</th>
+                    <th class="py-3 px-4 border-b text-left">CLIENT NAME</th>
+                    <th class="py-3 px-4 border-b text-left">OTR</th>
+                </tr>
+                </thead>
+                <tbody id="contractDataBody"></tbody>
+            </table>
+            </div>
+        </div>
+
+        <!-- Jadwal -->
+        <div class="mt-8">
+            <h3 class="text-xl font-semibold mb-4 text-gray-700">Jadwal Angsuran</h3>
+            <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300 rounded-lg overflow-hidden">
+                <thead class="bg-gray-200">
+                <tr>
+                    <th class="py-3 px-4 border-b text-left">KONTRAK_NO</th>
+                    <th class="py-3 px-4 border-b text-left">CLIENT</th>
+                    <th class="py-3 px-4 border-b text-left">ANGSURAN_KE</th>
+                    <th class="py-3 px-4 border-b text-left">ANGSURAN_PER_BULAN</th>
+                    <th class="py-3 px-4 border-b text-left">TANGGAL_JATUH_TEMPO</th>
+                </tr>
+                </thead>
+                <tbody id="scheduleBody"></tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- SOAL 2 -->
+    <section id="soal2" class="tab-content">
+        <div class="bg-white rounded-2xl card-shadow p-6 mb-8">
+        <div class="flex items-center mb-6">
+            <div class="bg-green-100 text-green-800 rounded-lg p-3 mr-4">
+            <i class="fas fa-file-invoice-dollar text-xl"></i>
+            </div>
+            <div>
+            <h2 class="text-2xl font-bold text-gray-800">Total Angsuran Jatuh Tempo</h2>
+            <p class="text-gray-600">Menjumlahkan cicilan yang due ≤ As Of.</p>
+            </div>
+        </div>
+
+        <!-- Struktur kolom (referensi) -->
+        <div class="mb-8">
+            <h3 class="text-xl font-semibold mb-4 text-gray-700">Struktur Tabel</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="text-lg font-semibold mb-3 text-gray-700">KONTRAK</h4>
+                <table class="min-w-full bg-white border border-gray-300 rounded-lg">
+                <thead class="bg-gray-200">
+                    <tr><th class="py-2 px-3 border">Kolom</th><th class="py-2 px-3 border">Tipe</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="py-2 px-3 border">KONTRAK_NO</td><td class="py-2 px-3 border">VARCHAR(20)</td></tr>
+                    <tr><td class="py-2 px-3 border">CLIENT_NAME</td><td class="py-2 px-3 border">VARCHAR(100)</td></tr>
+                    <tr><td class="py-2 px-3 border">OTR</td><td class="py-2 px-3 border">DECIMAL(15,2)</td></tr>
+                </tbody>
+                </table>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="text-lg font-semibold mb-3 text-gray-700">JADWAL_ANGSURAN</h4>
+                <table class="min-w-full bg-white border border-gray-300 rounded-lg">
+                <thead class="bg-gray-200">
+                    <tr><th class="py-2 px-3 border">Kolom</th><th class="py-2 px-3 border">Tipe</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="py-2 px-3 border">KONTRAK_NO</td><td class="py-2 px-3 border">VARCHAR(20)</td></tr>
+                    <tr><td class="py-2 px-3 border">ANGSURAN_KE</td><td class="py-2 px-3 border">INT</td></tr>
+                    <tr><td class="py-2 px-3 border">ANGSURAN_PER_BULAN</td><td class="py-2 px-3 border">DECIMAL(15,2)</td></tr>
+                    <tr><td class="py-2 px-3 border">TANGGAL_JATUH_TEMPO</td><td class="py-2 px-3 border">DATE</td></tr>
+                </tbody>
+                </table>
+            </div>
+            </div>
+        </div>
+
+        <!-- As Of (sinkron dari global) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div>
+            <label class="block text-gray-700 mb-2">As Of</label>
+            <input type="date" id="asOfForDue" class="w-full px-4 py-2 border border-gray-300 rounded-lg"/>
+            </div>
+            <div class="md:col-span-2 flex items-end">
+            <button id="recalcDueBtn" class="w-full md:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-lg">
+                Hitung
+            </button>
+            </div>
+        </div>
+
+<div class="code-block"><pre><code><span class="sql-keyword">SELECT</span>
+k.<span class="sql-function">KONTRAK_NO</span>, k.<span class="sql-function">CLIENT_NAME</span>,
+<span class="sql-function">SUM</span>(j.<span class="sql-function">ANGSURAN_PER_BULAN</span>) <span class="sql-keyword">AS</span> <span class="sql-string">"TOTAL ANGSURAN JATUH TEMPO"</span>
+<span class="sql-keyword">FROM</span> <span class="sql-function">KONTRAK</span> k
+<span class="sql-keyword">JOIN</span> <span class="sql-function">JADWAL_ANGSURAN</span> j <span class="sql-keyword">ON</span> j.<span class="sql-function">KONTRAK_NO</span>=k.<span class="sql-function">KONTRAK_NO</span>
+<span class="sql-keyword">WHERE</span> k.<span class="sql-function">CLIENT_NAME</span>=<span class="sql-string">'SUGUS'</span>
+<span class="sql-keyword">AND</span> j.<span class="sql-function">TANGGAL_JATUH_TEMPO</span>&lt;=<span class="sql-string">'2024-08-14'</span>
+<span class="sql-keyword">GROUP BY</span> k.<span class="sql-function">KONTRAK_NO</span>,k.<span class="sql-function">CLIENT_NAME</span>;</code></pre></div>
+
+        <!-- Output -->
+        <div class="bg-green-50 p-6 rounded-xl">
+            <h3 class="text-xl font-semibold mb-3 text-gray-700">Hasil</h3>
+            <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300 rounded-lg overflow-hidden">
+                <thead class="bg-gray-200">
+                <tr>
+                    <th class="py-3 px-4 border-b text-left">KONTRAK NO</th>
+                    <th class="py-3 px-4 border-b text-left">CLIENT NAME</th>
+                    <th class="py-3 px-4 border-b text-left">TOTAL DUE</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="py-3 px-4 border-b" id="outDueContract">-</td>
+                    <td class="py-3 px-4 border-b" id="outDueClient">-</td>
+                    <td class="py-3 px-4 border-b font-semibold mono" id="outTotalDue">Rp 0</td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="text-sm text-gray-600 mt-3" id="outDueNote"></p>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- SOAL 3 -->
+    <section id="soal3" class="tab-content">
+        <div class="bg-white rounded-2xl card-shadow p-6">
+        <div class="flex items-center mb-6">
+            <div class="bg-red-100 text-red-800 rounded-lg p-3 mr-4">
+            <i class="fas fa-exclamation-triangle text-xl"></i>
+            </div>
+            <div>
+            <h2 class="text-2xl font-bold text-gray-800">Denda Keterlambatan</h2>
+            <p class="text-gray-600">(%/hari × cicilan) × hari telat.</p>
+            </div>
+        </div>
+
+        <!-- Struktur kolom (referensi) -->
+        <div class="mb-8">
+            <h3 class="text-xl font-semibold mb-4 text-gray-700">Struktur Tabel JADWAL_ANGSURAN</h3>
+            <table class="min-w-full bg-white border border-gray-300 rounded-lg">
+            <thead class="bg-gray-200">
+                <tr><th class="py-2 px-3 border">Kolom</th><th class="py-2 px-3 border">Tipe</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="py-2 px-3 border">KONTRAK_NO</td><td class="py-2 px-3 border">VARCHAR(20)</td></tr>
+                <tr><td class="py-2 px-3 border">ANGSURAN_KE</td><td class="py-2 px-3 border">INT</td></tr>
+                <tr><td class="py-2 px-3 border">ANGSURAN_PER_BULAN</td><td class="py-2 px-3 border">DECIMAL(15,2)</td></tr>
+                <tr><td class="py-2 px-3 border">TANGGAL_JATUH_TEMPO</td><td class="py-2 px-3 border">DATE</td></tr>
+            </tbody>
+            </table>
+        </div>
+
+        <!-- Parameter & hasil -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="bg-gray-50 p-6 rounded-xl">
+            <h3 class="text-lg font-semibold mb-4 text-gray-700">Parameter</h3>
+            <div class="mb-3">
+                <label class="block text-gray-700 mb-2">As Of</label>
+                <input type="date" id="asOf" class="w-full px-4 py-2 border border-gray-300 rounded-lg"/>
+            </div>
+            <div class="mb-3">
+                <label class="block text-gray-700 mb-2">Sudah Bayar s.d. Angsuran</label>
+                <input id="paidUntil" type="number" value="5" min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg"/>
+                <p class="hint mt-1">5 artinya angsuran 1..5 lunas.</p>
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Denda/Hari (% dari cicilan)</label>
+                <input id="finePct" type="number" step="0.0001" value="0.1" class="w-full px-4 py-2 border border-gray-300 rounded-lg"/>
+            </div>
+            <button id="calcFineBtn" class="mt-6 w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-4 rounded-lg">
+                Hitung Denda
+            </button>
+            </div>
+
+            <div class="md:col-span-2">
+<div class="code-block"><pre><code><span class="sql-keyword">WITH</span> p <span class="sql-keyword">AS</span> (
+<span class="sql-keyword">SELECT</span> <span class="sql-string">'2024-08-14'</span> as_of, <span class="sql-string">0.001</span> rate, <span class="sql-string">5</span> paid
+)
+<span class="sql-keyword">SELECT</span>
+j.<span class="sql-function">KONTRAK_NO</span>, k.<span class="sql-function">CLIENT_NAME</span>,
+j.<span class="sql-function">ANGSURAN_KE</span> <span class="sql-keyword">AS</span> NO,
+<span class="sql-function">DATEDIFF</span>((<span class="sql-keyword">SELECT</span> as_of <span class="sql-keyword">FROM</span> p), j.<span class="sql-function">TANGGAL_JATUH_TEMPO</span>) HARI,
+j.<span class="sql-function">ANGSURAN_PER_BULAN</span> * (<span class="sql-keyword">SELECT</span> rate <span class="sql-keyword">FROM</span> p) *
+<span class="sql-function">DATEDIFF</span>((<span class="sql-keyword">SELECT</span> as_of <span class="sql-keyword">FROM</span> p), j.<span class="sql-function">TANGGAL_JATUH_TEMPO</span>) <span class="sql-keyword">AS</span> DENDA
+<span class="sql-keyword">FROM</span> JADWAL_ANGSURAN j
+<span class="sql-keyword">JOIN</span> KONTRAK k <span class="sql-keyword">ON</span> j.<span class="sql-function">KONTRAK_NO</span> = k.<span class="sql-function">KONTRAK_NO</span>, p
+<span class="sql-keyword">WHERE</span> k.<span class="sql-function">CLIENT_NAME</span> = <span class="sql-string">'SUGUS'</span>
+<span class="sql-keyword">AND</span> j.<span class="sql-function">ANGSURAN_KE</span> &gt; (<span class="sql-keyword">SELECT</span> paid <span class="sql-keyword">FROM</span> p)
+<span class="sql-keyword">AND</span> j.<span class="sql-function">TANGGAL_JATUH_TEMPO</span> &lt;= (<span class="sql-keyword">SELECT</span> as_of <span class="sql-keyword">FROM</span> p)
+<span class="sql-keyword">ORDER BY</span> NO;</code></pre></div>
+
+            <div class="bg-red-50 p-6 rounded-xl mt-6">
+                <h3 class="text-xl font-semibold mb-4 text-gray-700">Detail</h3>
+                <div class="overflow-x-auto">
+                <table class="min-w-full bg-white border border-gray-300 rounded-lg overflow-hidden">
+                    <thead class="bg-gray-200">
+                    <tr>
+                        <th class="py-3 px-4 border-b text-left">KONTRAK NO</th>
+                        <th class="py-3 px-4 border-b text-left">CLIENT</th>
+                        <th class="py-3 px-4 border-b text-left">ANGSURAN</th>
+                        <th class="py-3 px-4 border-b text-left">HARI TELAT</th>
+                        <th class="py-3 px-4 border-b text-left">DENDA</th>
+                    </tr>
+                    </thead>
+                    <tbody id="fineBody"></tbody>
+                </table>
+                </div>
+                <div class="mt-6 p-4 bg-red-100 border border-red-300 rounded-lg">
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-semibold text-gray-800">Total Denda</span>
+                    <span id="totalFine" class="text-xl font-bold text-red-700 mono">Rp 0</span>
+                </div>
+                </div>
+                <p class="hint mt-2" id="fineNote"></p>
+            </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    </div>
+</div>
+
+<!-- JS -->
+<script src="js/script.js"></script>
+</body>
+</html>
